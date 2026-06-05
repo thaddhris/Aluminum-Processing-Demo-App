@@ -1,0 +1,444 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-running: var(--status-running);
+  --color-status-idle: var(--status-idle);
+  --color-status-down: var(--status-down);
+  --color-status-warning: var(--status-warning);
+  --color-status-changeover: var(--status-changeover);
+
+  --color-chart-fill-green: var(--chart-fill-green);
+  --color-chart-fill-amber: var(--chart-fill-amber);
+  --color-chart-fill-red: var(--chart-fill-red);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Dark first — neutral ClickUp-style charcoal palette (no navy, no
+   coloured surfaces — brand colour is reserved for active states only). */
+:root {
+  --radius: 0.5rem;
+
+  /* Base surfaces — true neutral charcoal */
+  --background: #0d0d0f;          /* page background — near-black */
+  --surface: #161618;             /* tile/widget */
+  --surface-elevated: #1d1d20;    /* lifted card */
+
+  --card: #161618;
+  --card-foreground: #f4f4f5;
+  --popover: #1d1d20;
+  --popover-foreground: #f4f4f5;
+
+  --foreground: #f4f4f5;
+  --secondary: #1d1d20;
+  --secondary-foreground: #f4f4f5;
+  --muted: #1a1a1d;
+  --muted-foreground: #a1a1aa;
+
+  /* Brand accent ladder — used sparingly */
+  --primary: #00AAFF;             /* Azure Blue — active state, focus ring */
+  --primary-foreground: #0d0d0f;
+  --accent: #3CC2C0;              /* Izo Teal */
+  --accent-foreground: #0d0d0f;
+  --destructive: #E54B4A;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #00AAFF;
+
+  /* Status — semantic, brand-aligned where possible */
+  --status-running: #58D399;
+  --status-idle: #6E89A8;
+  --status-down: #E54B4A;
+  --status-warning: #F1893F;      /* brand Orange */
+  --status-changeover: #9F7BE0;
+
+  /* Chart-fill variants — equal to status in dark mode (full vibrancy on navy).
+     Used for large coloured surfaces (bars, plant tiles) so we can soften them
+     in light mode without touching the small pills/badges. */
+  --chart-fill-green: var(--status-running);
+  --chart-fill-amber: var(--status-warning);
+  --chart-fill-red: var(--status-down);
+
+  /* Charts — rotation through the brand palette */
+  --chart-1: #00AAFF;             /* Azure Blue */
+  --chart-2: #F1893F;             /* Orange */
+  --chart-3: #3CC2C0;             /* Izo Teal */
+  --chart-4: #40BEFF;             /* Light Blue */
+  --chart-5: #144CA7;             /* Cobalt Blue */
+
+  --sidebar: #0a0a0c;             /* slightly deeper than page */
+  --sidebar-foreground: #d4d4d8;
+  --sidebar-primary: #00AAFF;
+  --sidebar-primary-foreground: #0d0d0f;
+  --sidebar-accent: #1d1d20;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #00AAFF;
+
+  --gradient-primary: linear-gradient(135deg, #00AAFF, #144CA7);
+  --shadow-glow: 0 0 24px -6px color-mix(in oklab, #00AAFF 50%, transparent);
+}
+
+/* Dark mode SDK token overrides — ClickUp-style neutral charcoal. Pure
+   grays for all surfaces; brand colour reserved for active states only. */
+html.dark {
+  /* Surfaces — neutral charcoal ladder */
+  --background-surface-intense:  #1d1d20;  /* cards, popovers, active pill */
+  --background-surface-moderate: #161618;  /* sidebar surface */
+  --background-surface-subtle:   #0d0d0f;  /* page surface */
+  --background-gray-default:       rgba(255, 255, 255, 0.06);
+  --background-gray-default-hover: rgba(255, 255, 255, 0.10);
+  --background-gray-secondary:   #27272a;
+  --background-gray-hover-light: rgba(255, 255, 255, 0.06);
+  --background-gray-hover-dark:  rgba(255, 255, 255, 0.10);
+
+  /* Text */
+  --text-default-primary:   #f4f4f5;
+  --text-default-secondary: #d4d4d8;
+  --text-gray-primary:      #f4f4f5;
+  --text-gray-secondary:    #a1a1aa;
+  --text-gray-tertiary:     #71717a;
+  --text-gray-muted:        #52525b;
+  --text-brand-default:     #00AAFF;
+
+  /* Borders — subtle neutral */
+  --border-gray-muted:   #27272a;
+  --border-gray-default: #3f3f46;
+  --border-gray-subtle:  #1f1f22;
+  --border-gray-hover:   #52525b;
+
+  /* Semantic backgrounds */
+  --background-brand-default:     #00AAFF;
+  --background-brand-secondary:   rgba(0, 170, 255, 0.16);
+  --background-positive-default:  #22c55e;
+  --background-negative-default:  #ef4444;
+  --background-notice-default:    #f59e0b;
+  --background-information-default: #00AAFF;
+}
+
+/* Light — solid colors, sharp text, clean white surfaces (no overlay/faded look) */
+.light {
+  --background: oklch(1 0 0);                  /* clean white */
+  --foreground: oklch(0.18 0.02 245);          /* sharp deep navy text */
+  --surface: oklch(0.975 0 0);                 /* faint gray for content areas */
+  --surface-elevated: oklch(1 0 0);            /* white cards stand out */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 245);
+
+  --secondary: oklch(0.95 0.008 240);
+  --secondary-foreground: oklch(0.18 0.02 245);
+  --muted: oklch(0.95 0.006 240);
+  --muted-foreground: oklch(0.42 0.02 245);
+
+  /* Brand-aligned, solid (Tailwind 500–600 territory) */
+  --primary: oklch(0.55 0.17 220);             /* solid Cobalt-leaning blue */
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.62 0.13 200);              /* solid Izo Teal */
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.58 0.22 25);          /* solid red */
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.89 0.008 240);             /* visible but neutral */
+  --input: oklch(0.90 0.008 240);
+  --ring: oklch(0.55 0.17 220);
+
+  /* Status — solid, not pastel */
+  --status-running: oklch(0.58 0.16 145);      /* solid green */
+  --status-idle: oklch(0.55 0.02 245);
+  --status-down: oklch(0.58 0.22 25);          /* solid red */
+  --status-warning: oklch(0.66 0.16 60);       /* solid orange */
+  --status-changeover: oklch(0.55 0.18 285);   /* solid violet */
+
+  /* Chart-fill identical to status — sharp, solid colors in light mode. */
+  --chart-fill-green: var(--status-running);
+  --chart-fill-amber: var(--status-warning);
+  --chart-fill-red:   var(--status-down);
+
+  --chart-1: oklch(0.55 0.17 220);
+  --chart-2: oklch(0.66 0.16 60);
+  --chart-3: oklch(0.58 0.16 145);
+  --chart-4: oklch(0.55 0.18 285);
+  --chart-5: oklch(0.58 0.22 25);
+
+  --sidebar: oklch(0.975 0 0);
+  --sidebar-foreground: oklch(0.18 0.02 245);
+  --sidebar-primary: oklch(0.55 0.17 220);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.94 0.008 240);
+  --sidebar-accent-foreground: oklch(0.18 0.02 245);
+  --sidebar-border: oklch(0.89 0.008 240);
+  --sidebar-ring: oklch(0.55 0.17 220);
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.17 220), oklch(0.42 0.17 230));
+  --shadow-glow: 0 0 24px -6px color-mix(in oklab, oklch(0.55 0.17 220) 45%, transparent);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  /* Base font-size bumped from default 16px to 17px (~+1pt) so every rem-based
+     Tailwind text utility scales up proportionally. Layouts use the same
+     spacing/widths so the aesthetic holds. */
+  html { font-size: 17px; }
+  /* height: 100% on html/body lets the app shell anchor its height with h-full
+     instead of 100vh. Inside an iframe, 100vh can be ambiguous (creates a
+     feedback loop if the iframe is auto-sized to content), but h-full simply
+     reads the iframe's pixel height which is always defined. */
+  html, body { height: 100%; }
+  html, body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
+  .num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  /* Dashboard-style chrome: no text selection (and hence no I-beam) anywhere
+     by default. Re-enable selection on form fields and anything that opts in
+     via the .selectable utility. */
+  body { user-select: none; -webkit-user-select: none; cursor: default; }
+  input, textarea, [contenteditable="true"], .selectable {
+    user-select: text;
+    -webkit-user-select: text;
+    cursor: text;
+  }
+  button, [role="button"], a, label, summary { cursor: pointer; }
+  button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+
+  /* Recharts injects inline `color: <series-color>` on its tooltip rows, which
+     reads as dark text against our dark popover. Force every Recharts tooltip
+     row, label and list item to use the popover foreground colour so it's
+     always legible. */
+  .recharts-default-tooltip,
+  .recharts-tooltip-wrapper,
+  .recharts-tooltip-wrapper * {
+    color: var(--popover-foreground, var(--foreground)) !important;
+  }
+  /* But keep the small swatch on each tooltip row — that bullet should stay
+     in the series colour as a legend hint. */
+  .recharts-tooltip-item-list .recharts-tooltip-item-name::before,
+  .recharts-tooltip-item-list svg { color: inherit !important; }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--border) 60%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--border) 60%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .glow-primary { box-shadow: var(--shadow-glow); }
+  .pulse-dot::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 9999px;
+    background: currentColor; margin-right: 8px; vertical-align: middle;
+    box-shadow: 0 0 0 0 currentColor; animation: pulse-ring 1.6s ease-out infinite;
+  }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 60%, transparent); }
+    70%  { box-shadow: 0 0 0 10px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+
+  /* Animated dashed flow line for line/machine flow visualisation */
+  .flow-line { stroke-dasharray: 6 6; animation: flow-march 1.2s linear infinite; }
+  @keyframes flow-march {
+    from { stroke-dashoffset: 24; }
+    to   { stroke-dashoffset: 0; }
+  }
+  .flow-pulse-dot { animation: flow-pulse 1.4s ease-in-out infinite; }
+  @keyframes flow-pulse {
+    0%, 100% { transform: translateX(0); opacity: 0.4; }
+    50%      { transform: translateX(4px); opacity: 1; }
+  }
+
+  /* Donut ring stroke transition */
+  .donut-ring { transition: stroke-dasharray 0.8s ease-out; }
+}
+
+/* SDK DatePicker (range + preset chip): the SDK ships .fds-date-trigger__value
+   with flex:1 / basis:0 while the trigger root is width:max-content. max-content
+   of a flex:1/basis:0 item is 0, so the trigger sizes only to the chip and the
+   date range gets squeezed to zero width. Override to content-sized so the
+   date displays beside the chip. */
+.fds-date-trigger--range:not(.fds-date-trigger--no-chip) .fds-date-trigger__value {
+  flex: 0 0 auto;
+}
+
+/* Light-mode only: tint SDK SelectInput triggers so they pop off white card
+   surfaces. Dark mode keeps the default token-driven look. DatePicker is
+   intentionally not included. */
+html:not(.dark) .fds-select-input .fds-text-input__field {
+  background-color: #f4f4f7 !important;
+  border-color: #e4e4e9 !important;
+}
+html:not(.dark) .fds-select-input .fds-text-input__field:hover {
+  background-color: #eeeef2 !important;
+}
+
+/* SDK Tabs (Filled variant): items default to flex-shrink:1 and the SDK gap is
+   2px, so the items get squeezed and run into each other inside our
+   flex-wrap rows. Force the root to its content width, give it real gap, and
+   pin items to a comfortable padding so they never overlap. */
+.fds-tabs--variant-filled {
+  display: inline-flex !important;
+  width: max-content !important;
+  max-width: 100%;
+  gap: 6px !important;
+}
+.fds-tab-item--variant-filled {
+  flex: 0 0 auto !important;
+  padding: 6px 14px !important;
+  white-space: nowrap !important;
+}
+
+/* PlantSelector dropdown: hide the floating label row so the field is just
+   the dropdown chip in heading rows. */
+.plant-select-compact .fds-field-header { display: none; }
+
+/* SDK Chart container: token-driven surface + no border so the surrounding
+   Card carries the chrome. Token swaps automatically with light/dark mode. */
+.fds-chart {
+  background-color: var(--background-surface-intense, #ffffff) !important;
+  border: none !important;
+}
+
+/* Belt-and-braces: hide the Highcharts export menu wherever it might still
+   slip through (e.g. SDK charts that bypass the global Highcharts.setOptions
+   theme via their own internal options). */
+.highcharts-contextbutton,
+.highcharts-menu { display: none !important; }
+
+/* SDK scrollable-legend label — token-driven so it adapts in dark mode. */
+.fds-chart__scrollable-legend-label {
+  color: var(--text-default-primary, #000) !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+}
+
+/* Highcharts SVG text — axis labels / axis titles / legend items / tooltip /
+   data labels are rendered as SVG <text>. Highcharts' itemStyle sets `fill`
+   at chart creation time from the CSS var snapshot, which doesn't react to
+   later theme changes. Force-fill via CSS so they always match the current
+   theme. */
+.highcharts-axis-labels text,
+.highcharts-axis-title,
+.highcharts-legend-item text,
+.highcharts-data-label text,
+.highcharts-data-labels text {
+  fill: var(--text-default-primary, #000) !important;
+}
+.highcharts-axis-labels text { fill: var(--text-gray-secondary, #6b7280) !important; }
+.highcharts-axis-title       { fill: var(--text-gray-secondary, #6b7280) !important; }
+.highcharts-grid-line { stroke: var(--border-gray-muted, #e5e7eb) !important; }
+.highcharts-tooltip-box { stroke: var(--border-gray-muted, #2A4774) !important; }
+
+/* Platform-wide table polish — mirrors the SDK TableSurface look on every
+   raw <table> sitting inside a Card (.bg-card). One CSS block instead of
+   rewriting 16 tables to the SDK render-prop API. */
+.bg-card > table,
+.bg-card table:not(.fds-table) {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  background: transparent;
+}
+.bg-card table:not(.fds-table) thead {
+  background: var(--background-gray-default, #f6f6f6);
+}
+.bg-card table:not(.fds-table) thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-gray-secondary, #4b5563);
+  letter-spacing: 0.04em;
+  padding: 10px 12px;
+  background: var(--background-gray-default, #f6f6f6);
+  border-bottom: 1px solid var(--border-gray-muted, #e5e7eb);
+}
+.bg-card table:not(.fds-table) tbody td {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-gray-primary, #111827);
+  border-bottom: 1px solid var(--border-gray-muted, #f0f1f3);
+  vertical-align: middle;
+}
+.bg-card table:not(.fds-table) tbody tr:last-child td { border-bottom: 0; }
+.bg-card table:not(.fds-table) tbody tr { transition: background-color 0.12s ease; }
+.bg-card table:not(.fds-table) tbody tr:hover { background-color: var(--background-gray-default, #f6f6f6); }
+
+/* Surface wrapper — borders + rounded corners on any direct overflow-x-auto
+   wrapper around a table, matching SDK TableSurface. */
+.bg-card > .overflow-x-auto:has(> table:not(.fds-table)),
+.bg-card .overflow-x-auto:has(> table:not(.fds-table)) {
+  border: 1px solid var(--border-gray-muted, #e5e7eb);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Platform-wide hover surface — every neutral hover background lands on the
+   same warm gray. Semantic hovers (destructive, primary, status-*) keep
+   their brand colour because flattening those to gray would erase meaning. */
+.hover\:bg-accent:hover,
+.hover\:bg-muted:hover,
+.hover\:bg-card:hover,
+.hover\:bg-surface:hover,
+.hover\:bg-secondary:hover,
+.hover\:bg-sidebar-accent:hover,
+.hover\:bg-popover:hover,
+[class*="hover:bg-accent\/"]:hover,
+[class*="hover:bg-muted\/"]:hover {
+  background-color: var(--background-gray-default, #f6f6f6) !important;
+}
+
+/* SDK hover surfaces — Button ghost / IconButton / DropdownMenu items /
+   SelectInput popover rows / Card isHoverable all sample these tokens. */
+:root {
+  --background-gray-default: #f6f6f6;
+  --background-gray-hover-light: #f6f6f6;
+}
